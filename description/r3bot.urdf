@@ -1,0 +1,223 @@
+<?xml version="1.0"?>
+<robot name="r3bot">
+
+<!--Base-->
+
+  <link name="base">
+    <visual>
+      <geometry>
+        <cylinder radius="0.2" length="0.05"/>
+      </geometry>
+      <origin xyz="0 0 0.025"/>
+      <material name="white">
+        <color rgba="1 1 1 1"/>
+      </material> 
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.2" length="0.05"/>
+      </geometry>
+      <origin xyz="0 0 0.025"/>
+    </collision>
+  </link>
+
+<!--Link 1-->
+
+  <link name="link1">
+    <visual>
+      <geometry>
+        <cylinder radius="0.05" length="0.5"/>
+      </geometry>
+      <origin xyz="0 0 0.25"/>
+      <material name="red">
+        <color rgba="1 0 0 1"/>
+      </material> 
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.05" length="0.5"/>
+      </geometry>
+      <origin xyz="0 0 0.25"/>
+    </collision>
+    <inertial>
+      <mass value="0.2"/>
+      <inertia         
+        ixx="0.00418333"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.00418333"
+        iyz="0.0"
+        izz="0.00025"/>
+    </inertial>
+  </link>
+
+<!--Base Joint-->
+
+  <joint name="base_joint" type="revolute">
+    <parent link="base"/>
+    <child link="link1"/>
+    <axis xyz="0 0 1"/>
+    <origin xyz="0 0 0.05"/>
+    <limit upper="3.1415" lower="-3.1415" effort="10" velocity="2"/>
+    <dynamics friction="0.1" damping="0.1"/>
+  </joint>
+
+<!--Link 2-->
+
+  <link name="link2">
+    <visual>
+      <geometry>
+        <cylinder radius="0.05" length="0.2"/>
+      </geometry>
+      <origin xyz="0 0 0.1"/>
+      <material name="green">
+        <color rgba="0 1 0 1"/>
+      </material> 
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.05" length="0.2"/>
+      </geometry>
+      <origin xyz="0 0 0.1"/>
+    </collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia         
+        ixx="0.000395"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.000395"
+        iyz="0.0"
+        izz="0.000125"/>
+    </inertial>
+  </link> 
+
+  <!--Joint 1-->
+
+  <joint name="joint1" type="fixed">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="-0.05 0 0.45" rpy="0 -1.5708 0"/>
+  </joint> 
+
+  <!--Link 3-->
+
+  <link name="link3">
+    <visual>
+      <geometry>
+        <cylinder radius="0.05" length="0.5"/>
+      </geometry>
+      <origin xyz="0.2 0 0" rpy="0 -1.5708 0"/>
+      <material name="red">
+        <color rgba="1 0 0 1"/>
+      </material> 
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.05" length="0.5"/>
+      </geometry>
+      <origin xyz="0 0 0.25"/>
+    </collision>
+    <inertial>
+      <mass value="0.2"/>
+      <inertia         
+        ixx="0.00418333"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.00418333"
+        iyz="0.0"
+        izz="0.00025"/>
+    </inertial>
+  </link>
+
+  <!--Joint 2-->
+
+  <joint name="joint2" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <axis xyz="0 0 1"/>
+    <origin xyz="0.0 0 0.25" rpy="0 0 0"/>
+    <limit upper="1.5708" lower="-1.5708" effort="10" velocity="2"/>
+    <dynamics friction="0.1" damping="0.1"/>
+  </joint>
+
+  <!--Link 4-->
+
+  <link name="link4">
+    <visual>
+      <geometry>
+        <cylinder radius="0.05" length="0.2"/>
+      </geometry>
+      <origin xyz="0 0 0.1"/>
+      <material name="green">
+        <color rgba="0 1 0 1"/>
+      </material> 
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.05" length="0.2"/>
+      </geometry>
+      <origin xyz="0 0 0.1"/>
+    </collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia         
+        ixx="0.000395"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.000395"
+        iyz="0.0"
+        izz="0.000125"/>
+    </inertial>
+  </link> 
+
+  <!--Joint 3-->
+
+  <joint name="joint3" type="fixed">
+    <parent link="link3"/>
+    <child link="link4"/>
+    <origin xyz="0.4 0 -0.05" rpy="0 3.1415 0"/>
+  </joint>
+
+  <!--Link 5-->
+
+  <link name="link5">
+    <visual>
+      <geometry>
+        <cylinder radius="0.05" length="0.5"/>
+      </geometry>
+      <origin xyz="-0.2 0 0" rpy="0 -1.5708 0"/>
+      <material name="red">
+        <color rgba="1 0 0 1"/>
+      </material> 
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.05" length="0.5"/>
+      </geometry>
+      <origin xyz="0 0 0.25"/>
+    </collision>
+    <inertial>
+      <mass value="0.2"/>
+      <inertia         
+        ixx="0.00418333"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="0.00418333"
+        iyz="0.0"
+        izz="0.00025"/>
+    </inertial>
+  </link>
+
+  <!--Joint 4-->
+
+  <joint name="joint4" type="revolute">
+    <parent link="link4"/>
+    <child link="link5"/>
+    <axis xyz="0 0 1"/>
+    <origin xyz="0.0 0 0.25" rpy="0 0 0"/>
+    <limit upper="1.5708" lower="-1.5708" effort="10" velocity="2"/>
+    <dynamics friction="0.1" damping="0.1"/>
+  </joint> 
+
+</robot>
