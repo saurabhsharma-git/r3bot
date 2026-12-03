@@ -1,0 +1,24 @@
+%YAML 1.2
+---
+launch:
+  - node:
+      pkg: robot_state_publisher
+      exec: robot_state_publisher
+      name: robot_state_publisher
+      output: screen
+      param:
+        - name: robot_description
+          value: "$(command 'cat $(find-pkg-share r3bot)/description/r3bot.urdf')"
+
+  - node:
+      pkg: joint_state_publisher_gui
+      exec: joint_state_publisher_gui
+      name: joint_state_publisher_gui
+      output: screen
+
+  - node:
+      pkg: rviz2
+      exec: rviz2
+      name: rviz2
+      output: screen
+      args: "-d $(find-pkg-share r3bot)/config/rviz/rviz.rviz"
