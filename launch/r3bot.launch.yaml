@@ -1,0 +1,62 @@
+%YAML 1.2
+---
+launch:
+
+  # Enable simulation time
+  - set_parameter:
+      name: use_sim_time
+      value: "true"
+
+  - node:
+      pkg: robot_state_publisher
+      exec: robot_state_publisher
+      name: robot_state_publisher
+      output: screen
+      param:
+        - name: robot_description
+          value: "$(command 'cat $(find-pkg-share r3bot)/description/r3bot.urdf')"
+        - name: use_sim_time
+          value: "true"
+
+  - node:
+      pkg: controller_manager
+      exec: spawner
+      name: joint_state_broadcaster_spawner
+      output: screen
+      args: "joint_state_broadcaster --controller-manager /controller_manager --controller-manager-timeout 60"
+
+  - node:
+      pkg: controller_manager
+      exec: spawner
+      name: forward_position_controller_spawner
+      output: screen
+      args: "forward_position_controller --controller-manager /controller_manager --controller-manager-timeout 60"
+
+  # Start Gazebo Harmonic
+  - executable:
+      cmd: "gz sim -r empty.sdf"
+      output: screen
+
+      # Spawn RRBot
+  - node:
+      pkg: ros_gz_sim
+      exec: create
+      name: spawn_rrbot
+      output: screen
+      args: "-name rrbot -topic robot_description -z 0.0"
+
+  # ROS-Gazebo Clock Bridge
+  - node:
+      pkg: ros_gz_bridge
+      exec: parameter_bridge
+      name: clock_bridge
+      output: screen
+      args: "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"
+
+  - node:
+      pkg: rviz2
+      exec: rviz2
+      name: rviz2
+      output: screen
+      args: "-d $(find-pkg-share r3bot)/config/rviz/rviz.rviz"
+    
